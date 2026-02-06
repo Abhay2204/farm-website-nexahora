@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Milapam</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-green: #155F3F;
+            --color-dark-blue: #0A2F44;
+            --color-header-bg: #E4F5EF;
+            --color-active-link: #8B5A1E;
+            --color-footer-bg: #D9A233;
+            --color-footer-text: #0F5B3C;
+            --color-hero-text: #EEE5D7;
+            --color-black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-header-bg);
+            color: var(--color-black);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease, padding 0.3s ease;
+            background-color: var(--color-header-bg);
+        }
+
+        header.scrolled {
+            background-color: var(--color-header-bg);
+            padding: 15px 5%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Logo */
+        .logo img {
+            height: 50px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        /* Navigation */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-black);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            font-size: 16px;
+        }
+
+        /* Hover Effect */
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--color-active-link);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--color-active-link) !important;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: inherit;
+            z-index: 1002;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            ;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 120px;
+            padding-bottom: 50px;
+            min-height: 50vh;
+            background-color: #ffffff;
+        }
+
+        /* Contact Header Section */
+        .contact-header {
+            padding: 40px 5% 80px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .contact-header h1 {
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--color-green);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .contact-header p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Options Section */
+        .contact-options {
+            padding: 60px 5%;
+            background-color: #F0F8F5;
+        }
+
+        .contact-options h2 {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--color-green);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .contact-options-subtitle {
+            font-size: 15px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .option-card {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: var(--color-green);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .option-card.recommended {
+            border-color: #D97706;
+            border-width: 2px;
+        }
+
+        .recommended-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #D97706;
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .option-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .option-card.whatsapp .option-icon {
+            background-color: #D97706;
+            color: #fff;
+        }
+
+        .option-card.phone .option-icon {
+            background-color: #fff;
+            border: 2px solid var(--color-green);
+            color: var(--color-green);
+        }
+
+        .option-card.email .option-icon {
+            background-color: #fff;
+            border: 2px solid var(--color-green);
+            color: var(--color-green);
+        }
+
+        .option-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 12px;
+        }
+
+        .option-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .option-card .contact-detail {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-green);
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .option-card.whatsapp .option-btn {
+            background-color: #D97706;
+            color: #fff;
+        }
+
+        .option-card.whatsapp .option-btn:hover {
+            background-color: #B45309;
+        }
+
+        .option-card.phone .option-btn {
+            background-color: var(--color-green);
+            color: #fff;
+        }
+
+        .option-card.phone .option-btn:hover {
+            background-color: #0F4A2F;
+        }
+
+        .option-card.email .option-btn {
+            background-color: var(--color-green);
+            color: #fff;
+        }
+
+        .option-card.email .option-btn:hover {
+            background-color: #0F4A2F;
+        }
+
+        .option-btn::after {
+            content: "→";
+            font-size: 16px;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            padding: 80px 5%;
+            background-color: #fff;
+        }
+
+        .contact-form-section h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--color-green);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .contact-form-subtitle {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #D97706;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            color: var(--color-black);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-green);
+            box-shadow: 0 0 0 3px rgba(21, 95, 63, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--color-green);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #0F4A2F;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(21, 95, 63, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Address and Map Section */
+        .address-map-section {
+            padding: 80px 5% 0;
+            background-color: #ffffff;
+        }
+
+        .address-map-container {
+            display: grid;
+            grid-template-columns: 35% 65%;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .address-content {
+            padding-left: 40px;
+        }
+
+        .address-content h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--color-green);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .address-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #444;
+            margin: 0;
+            white-space: pre-line;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-left: -30px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .address-map-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .address-content {
+                padding-left: 0;
+            }
+
+            .address-content h2 {
+                font-size: 28px;
+            }
+
+            .map-container {
+                height: 300px;
+                margin-left: 0;
+            }
+        }
+
+        /* Footer */
+
+        .site-footer {
+            background-color: #d69a2e;
+            color: #09253e;
+            padding: 60px 10% 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 10px;
+            align-items: start;
+        }
+
+        .footer-logo img {
+            width: 180px;
+            height: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #09253e;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            text-align: left;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #09253e;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Contact Details column */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #09253e;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .contact-item a {
+            color: #09253e;
+            text-decoration: none;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        /* Specific alignment for Contact Column */
+        .footer-col.contact-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .footer-col.contact-col h4 {
+            width: 100%;
+            text-align: left;
+            margin-left: 0px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col.contact-col .contact-item {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        /* Specific alignment for Connect Column */
+        .footer-col.connect-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-col.connect-col h4 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Social Icons */
+        .social-icons-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-icon-img {
+            width: 48px;
+            height: 48px;
+            transition: transform 0.3s;
+        }
+
+        .social-icon-img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Divider & Bottom Section */
+        .footer-divider {
+            height: 1px;
+            background-color: #09253e;
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .footer-bottom-row {
+            display: flex;
+            justify-content: flex-start;
+            padding-bottom: 20px;
+        }
+
+        .address-box {
+            text-align: left;
+        }
+
+        .address-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #09253e;
+            font-weight: 800;
+        }
+
+        .address-box p {
+            color: #09253e;
+            font-size: 0.9rem;
+            max-width: 600px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .copyright-text {
+            color: #09253e;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+            padding-top: 20px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+
+            /* Mobile Header & Nav Adjustments */
+            header {
+                justify-content: center;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                left: 0;
+            }
+
+            .logo {
+                margin: 0;
+            }
+
+            /* Mobile Menu Container */
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -320px;
+                left: auto;
+                width: 300px;
+                height: 100vh;
+                background: #ffffff;
+                padding: 80px 25px 30px;
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                transition: right 0.3s ease;
+                z-index: 1001;
+                overflow-y: auto;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            nav.active ul {
+                right: 0;
+                left: auto;
+            }
+
+            nav ul li {
+                width: 100%;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+
+            nav a {
+                font-size: 16px;
+                color: #222 !important;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 18px 0;
+                width: 100%;
+                font-weight: 500;
+                text-align: left;
+            }
+
+            /* Remove link arrows/symbols */
+            nav a::after {
+                display: none;
+            }
+
+            /* Hamburger - Absolute Right */
+            .mobile-toggle {
+                display: block;
+                font-size: 28px;
+                cursor: pointer;
+                z-index: 1002;
+                color: #000;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            nav.active~.mobile-toggle {
+                position: fixed;
+                right: 25px;
+                top: 25px;
+                transform: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-header {
+                padding: 20px 5% 60px;
+            }
+
+            .contact-header h1 {
+                font-size: 32px;
+            }
+
+            .contact-header p {
+                font-size: 15px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .contact-item,
+            .social-icons-row {
+                justify-content: center;
+            }
+
+            .footer-col.contact-col {
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-col.contact-col h4 {
+                text-align: center;
+            }
+
+            .footer-col.contact-col .contact-item {
+                justify-content: center;
+            }
+
+            .footer-bottom-row {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .address-box {
+                text-align: center;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .option-card p {
+                min-height: auto;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .contact-form-section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="logo"><a href="index.html"><img src="logo.png" alt="Milapam Logo"></a></div>
+        <div class="mobile-toggle" onclick="toggleMenu()">&#9776;
+        </div>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="farm-stay.html">Farm Stay</a></li>
+                <li><a href="genetics.html">Gir Genetics</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Contact Header Section -->
+        <section class="contact-header">
+            <h1>Connect With Us</h1>
+            <p>Whether you have questions about our products, want to book a farm stay, or simply wish to learn more
+                about our organic farming practices, we're here to help. Choose your preferred way to reach out.</p>
+        </section>
+
+        <!-- Contact Options Section -->
+        <section class="contact-options">
+            <p class="contact-options-subtitle">Choose your preferred way to reach out. We're here to answer your
+                questions and help plan your visit.</p>
+
+            <div class="options-grid">
+                <!-- WhatsApp Card -->
+                <div class="option-card whatsapp recommended">
+                    <span class="recommended-badge">Recommended</span>
+                    <div class="option-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p>Get instant responses to your queries. Chat with us about products, bookings, or general
+                        inquiries.</p>
+                    <a href="https://wa.link/hrsio1" target="_blank" class="option-btn">Start Chat</a>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="option-card phone">
+                    <div class="option-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>Speak directly with our team. Available during business hours for immediate assistance.</p>
+                    <a href="tel:+919537223311" class="contact-detail"
+                        style="text-decoration: none; display: block;">+91 95372 23311</a>
+                    <a href="tel:+919537223311" class="option-btn">Call Now</a>
+                </div>
+
+                <!-- Email Card -->
+                <div class="option-card email">
+                    <div class="option-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>Send us detailed inquiries or feedback. We respond within 24 hours on business days.</p>
+                    <div class="contact-detail">abc@gmail.com</div>
+                    <a href="mailto:abc@gmail.com" class="option-btn">Send Email</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-form-section">
+            <h2>Send Us a Message</h2>
+            <p class="contact-form-subtitle">Fill out the form below and we'll get back to you as soon as possible.</p>
+
+            <div class="form-container">
+                <form id="contactForm" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name<span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required
+                                placeholder="Enter your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name<span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required
+                                placeholder="Enter your last name">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address<span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject<span class="required">*</span></label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="product-inquiry">Product Inquiry</option>
+                            <option value="farm-stay">Farm Stay Booking</option>
+                            <option value="gir-genetics">Gir Genetics Information</option>
+                            <option value="general">General Question</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message<span class="required">*</span></label>
+                        <textarea id="message" name="message" required
+                            placeholder="Tell us more about your inquiry..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Address and Map Section -->
+        <section class="address-map-section">
+            <div class="address-map-container">
+                <!-- Left: Address -->
+                <div class="address-content">
+                    <h2>Address</h2>
+                    <p>Milapam Organic Farm, Daiyar,
+                        Ranavav, Porbandar, Gujarat
+                        -360570</p>
+                </div>
+
+                <!-- Right: Map -->
+                <div class="map-container">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Milapam+Organic+Farm,+Porbandar,+Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <!-- Col 1: Logo -->
+            <div class="footer-col footer-logo-col">
+                <div class="footer-logo"><img src="logo.png" alt="Milapam Logo"></div>
+            </div>
+
+            <!-- Col 2: Quick Links (Contact Info) -->
+            <div class="footer-col contact-col">
+                <h4>Contact</h4>
+                <div class="contact-item">
+                    <img src="call.png" alt="Phone" class="contact-icon">
+                    <a href="tel:+919537223311">+91 95372 23311</a>
+                </div>
+                <div class="contact-item">
+                    <img src="mail.png" alt="Email" class="contact-icon">
+                    <a href="mailto:abc@gmail.com">abc@gmail.com</a>
+                </div>
+            </div>
+
+            <!-- Col 3: Connect Us On -->
+            <div class="footer-col connect-col">
+                <h4>Connect Us On</h4>
+                <div class="social-icons-row">
+                    <a href="https://www.instagram.com/milapam_organic_farm?igsh=dWZ0aTYxNTZ0aWh3&utm_source=qr"
+                        target="_blank">
+                        <img src="instagram.png" alt="Instagram" class="social-icon-img">
+                    </a>
+                    <a href="https://www.facebook.com/people/Milapam-Organic-Farm/100067718599657/" target="_blank">
+                        <img src="facebook.png" alt="Facebook" class="social-icon-img">
+                    </a>
+                    <a href="https://wa.link/hrsio1" target="_blank">
+                        <img src="whatsapp.png" alt="WhatsApp" class="social-icon-img">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 4: Quick Links (Nav) -->
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="genetics.html">Milapam Genetics</a></li>
+                    <li><a href="farm-stay.html">Farm Stay</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom-row">
+            <div class="address-box">
+                <h4>Address</h4>
+                <p>Milapam Organic Farm, Daiyar,Ranavav, Porbandar, Gujarat-360570</p>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="copyright-text">
+            &copy; 2026 Milapam. All rights reserved.
+        </div>
+    </footer>
+
+    <div class="mobile-overlay" id="mobile-overlay" onclick="toggleMenu()"></div>
+    <script>
+        // Header Scroll Effect
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            const overlay = document.getElementById('mobile-overlay');
+            const toggleBtn = document.querySelector('.mobile-toggle');
+
+            nav.classList.toggle('active');
+            overlay.classList.toggle('active');
+
+            toggleBtn.innerHTML = nav.classList.contains('active') ? '&times;' : '&#9776;';
+        }
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const submitBtn = this.querySelector('.submit-btn');
+                const originalText = submitBtn.textContent;
+
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                submitBtn.style.opacity = '0.7';
+
+                // Collect form data
+                const formData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    source: 'Contact Page'
+                };
+
+                try {
+                    // Google Apps Script Web App URL
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbxijogcHH0C_qWQp3rBfFPBXhGRRkEimbkQaI4xE5n7Tu1ldUFi3YJTJOejRWbRMOBlUg/exec', {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    // Show success message
+                    submitBtn.textContent = '✓ Message Sent Successfully!';
+                    submitBtn.style.background = '#10b981';
+
+                    // Reset form
+                    contactForm.reset();
+
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.style.background = '';
+                        submitBtn.style.opacity = '';
+                        submitBtn.disabled = false;
+                    }, 3000);
+
+                } catch (error) {
+                    console.error('Error:', error);
+
+                    // Show error message
+                    submitBtn.textContent = '✗ Error. Please try again';
+                    submitBtn.style.background = '#ef4444';
+
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.style.background = '';
+                        submitBtn.style.opacity = '';
+                        submitBtn.disabled = false;
+                    }, 3000);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

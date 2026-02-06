@@ -1,0 +1,1854 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milapam - Organic Farm</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-green: #155F3F;
+            --color-dark-green: #0F4C32;
+            --color-gold: #c9932b;
+            --color-cream: #F9F5EC;
+            --color-sand: #EEE5D7;
+            --color-text-dark: #1a1a1a;
+            --color-text-light: #555555;
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+            --transition-slow: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-cream);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            background-image: url('texture_paper.png');
+            background-blend-mode: multiply;
+            background-size: 500px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Animation Utilities */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+            color: white;
+            /* Start white for hero */
+        }
+
+        header.scrolled {
+            padding: 15px 5%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            color: var(--color-text-dark);
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            transition: filter 0.4s ease;
+        }
+
+        header:not(.scrolled) .logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        nav {
+            margin-left: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        /* Hover Line */
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--color-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            /* Bottom align content */
+            justify-content: flex-start;
+            /* Left align content */
+            padding: 0 8% 150px;
+            overflow: hidden;
+            color: var(--color-sand);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            /* For parallax */
+            background-image: url('farm_drone_hero.png');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.7);
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.6s;
+            max-width: 600px;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        /* Hero CTA */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: #fff;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.9s;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(255, 255, 255, 0.95);
+            transform: translateY(-3px);
+            color: var(--color-dark-green);
+        }
+
+        .cta-text {
+            order: 1;
+        }
+
+        .cta-arrow {
+            order: 2;
+            font-size: 1.4em;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover .cta-text {
+            order: 2;
+        }
+
+        .cta-button:hover .cta-arrow {
+            order: 1;
+            transform: translateX(-5px);
+        }
+
+
+        /* Floating Leaves */
+        .floating-leaf {
+            position: absolute;
+            width: 40px;
+            height: auto;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: float 10s infinite ease-in-out;
+            z-index: 10;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(30px, -50px) rotate(45deg);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) rotate(-10deg);
+            }
+        }
+
+        /* Broken Grid / Welcome Section */
+        .welcome-section {
+            padding: 150px 8%;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+
+        .welcome-img-wrapper {
+            position: relative;
+        }
+
+        .welcome-img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--color-green);
+            transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .welcome-img-wrapper:hover .welcome-img {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 10px 10px 0 var(--color-gold);
+        }
+
+        .section-tag {
+            color: var(--color-gold);
+            font-family: var(--font-heading);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .section-desc {
+            font-size: 1.15rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .f-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            color: var(--color-dark-green);
+        }
+
+        .f-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--color-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Philosophy - Cycle of Life */
+        .philosophy-section {
+            padding: 120px 5%;
+            background: var(--color-dark-green);
+            color: var(--color-sand);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-grid {
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+
+
+        .phi-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 40px 30px;
+            border-radius: 50%;
+            /* Circular cards */
+            width: 280px;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phi-card:hover {
+            background: var(--color-gold);
+            transform: translateY(-15px);
+            color: #000;
+            border-color: var(--color-gold);
+        }
+
+        .phi-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .phi-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .phi-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .phi-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        /* Products - Horizontal Scroll / Masonry feel */
+        .products-section {
+            padding: 120px 5%;
+            background-color: var(--color-cream);
+        }
+
+        .products-wrapper {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 50px;
+            scroll-behavior: smooth;
+        }
+
+        .products-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .products-wrapper::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 10px;
+        }
+
+        .prod-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .prod-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .prod-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            background: #f0f0f0;
+            /* Placeholder */
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--color-gold);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .prod-info {
+            padding: 25px;
+        }
+
+        .prod-title {
+            font-size: 1.4rem;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+
+        .prod-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Genetics Section - Parallax Banner */
+        .genetics-section {
+            background-image: url('gir_cow_portrait.png');
+            /* Using existing asset */
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            padding: 150px 5%;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        .genetics-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        }
+
+        .genetics-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-dark-green);
+            color: var(--color-cream);
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .welcome-section {
+                grid-template-columns: 1fr;
+                padding: 100px 5%;
+            }
+
+            .welcome-img {
+                transform: none;
+                box-shadow: 10px 10px 0 var(--color-green);
+            }
+
+            header {
+                background-color: var(--color-dark-green);
+                padding: 15px 5%;
+            }
+
+            /* Dark header on mobile */
+            .dropdown.open>a::after {
+                display: none;
+            }
+
+            .dropdown-content::before,
+            .dropdown-content::after {
+                display: none;
+            }
+        }
+
+        /* Farm Stay Section - Postcard Style */
+        .farm-stay-section {
+            padding: 120px 5%;
+            background-color: var(--color-gold);
+            /* Contrast with texture */
+            color: var(--color-dark-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .postcard-wrapper {
+            background: #fff;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transform: rotate(-1deg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            transition: transform 0.5s ease;
+        }
+
+        .postcard-wrapper:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+
+        @media (max-width: 768px) {
+            .postcard-wrapper {
+                display: flex;
+                flex-direction: column;
+                transform: none !important;
+                padding: 30px 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                background: #ffffff;
+                border-radius: 12px;
+            }
+
+            .postcard-content {
+                display: contents;
+                /* Unwrap the content div */
+            }
+
+            .postcard-image-container {
+                order: 2;
+                width: 100%;
+                margin-bottom: 25px;
+                border: 0;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .postcard-content .section-tag {
+                order: 1;
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 1rem;
+            }
+
+            /* All other content goes after image */
+            .postcard-content>* {
+                order: 3;
+            }
+
+            /* Center text content */
+            .postcard-content h2,
+            .postcard-content p,
+            .postcard-content div,
+            .postcard-content a {
+                text-align: center;
+            }
+
+            .postcard-content h2 {
+                margin-bottom: 15px;
+                line-height: 1.2;
+            }
+        }
+
+        .postcard-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 10px solid #fff;
+            /* Photo border */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .postcard-content {
+            padding: 20px;
+            font-family: 'Indie Flower', cursive;
+            /* Fallback to sans-serif if not loaded, sticking to main fonts is safer or add Google Font */
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 80px 5%;
+            background: var(--color-cream);
+        }
+
+        .map-content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .map-text-content {
+            padding-right: 20px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(20%) sepia(20%);
+            transition: filter 0.5s ease;
+        }
+
+        .map-frame:hover iframe {
+            filter: grayscale(0%) sepia(0%);
+        }
+
+        .map-directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 35px;
+            background: linear-gradient(135deg, var(--color-green) 0%, var(--color-dark-green) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(21, 95, 63, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-directions-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .map-directions-btn:hover::before {
+            left: 100%;
+        }
+
+        .map-directions-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(21, 95, 63, 0.4);
+        }
+
+        .map-btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .map-btn-arrow {
+            font-size: 20px;
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .map-directions-btn:hover .map-btn-arrow {
+            transform: translateX(5px);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer Grid */
+        .site-footer {
+            background-color: var(--color-dark-green);
+            color: var(--color-cream);
+            padding: 80px 5% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1.2fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: var(--color-gold);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-icon {
+            width: 20px;
+            filter: brightness(0) invert(1);
+            opacity: 0.7;
+        }
+
+        .social-icons-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon-img {
+            width: 36px;
+            height: 36px;
+            filter: brightness(0) invert(1);
+            /* Make icons white */
+            transition: transform 0.3s;
+            opacity: 0.8;
+        }
+
+        .social-icon-img:hover {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .footer-bottom-row {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .address-box {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .copyright-text {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Centering Contact and Connect Columns */
+        .contact-col,
+        .connect-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-col h4,
+        .connect-col h4 {
+            margin-bottom: 25px;
+            /* Ensure consistency */
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Home Contact Form Section */
+        .home-contact-section {
+            padding: 40px 5%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('texture_paper.png');
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .contact-form-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-left-content {
+            padding-right: 20px;
+        }
+
+        .contact-left-content .section-tag {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .contact-left-content .section-title {
+            color: var(--color-dark-green);
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            line-height: 1.2;
+        }
+
+        .contact-left-content .section-desc {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .contact-form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 80px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeInScale 0.5s ease;
+        }
+
+        .thank-you-message.show {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .thank-you-icon {
+            font-size: 4rem;
+            color: var(--color-green);
+            margin-bottom: 20px;
+        }
+
+        .thank-you-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 15px;
+        }
+
+        .thank-you-text {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .premium-form-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-form-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                    var(--color-green) 0%,
+                    var(--color-gold) 50%,
+                    var(--color-green) 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .premium-contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-row-dual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field label {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-dark-green);
+            letter-spacing: 0.3px;
+        }
+
+        .required-star {
+            color: #D97706;
+            margin-left: 4px;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-family: var(--font-main);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--color-text-dark);
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--color-green);
+            box-shadow: 0 0 0 4px rgba(21, 95, 63, 0.1),
+                0 4px 12px rgba(21, 95, 63, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-field textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        .form-field select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23155F3F' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            padding-right: 50px;
+        }
+
+        .premium-submit-btn {
+            margin-top: 8px;
+            padding: 12px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--color-green) 0%, var(--color-dark-green) 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(21, 95, 63, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .premium-submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .premium-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(21, 95, 63, 0.4);
+            background: linear-gradient(135deg, var(--color-dark-green) 0%, var(--color-green) 100%);
+        }
+
+        .premium-submit-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(21, 95, 63, 0.3);
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-icon {
+            font-size: 20px;
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .premium-submit-btn:hover .btn-icon {
+            transform: translateX(5px);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .mobile-toggle {
+                display: block;
+                color: white;
+            }
+
+            /* Handle via JS */
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .home-contact-section {
+                padding: 80px 5%;
+            }
+
+            .contact-two-column-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-left-content {
+                padding-right: 0;
+                text-align: center;
+            }
+
+            .contact-left-content .section-title {
+                font-size: 2.2rem !important;
+            }
+
+            .premium-form-wrapper {
+                padding: 40px 25px;
+                border-radius: 20px;
+            }
+
+            .form-row-dual {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-form-header {
+                margin-bottom: 40px;
+            }
+
+            .thank-you-message {
+                padding: 60px 30px;
+            }
+
+            .thank-you-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem !important;
+            }
+
+            .map-section {
+                padding: 60px 5%;
+            }
+
+            .map-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .map-text-content {
+                padding-right: 0;
+                text-align: center;
+            }
+
+            .map-frame {
+                height: 350px;
+                border-radius: 15px;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1002;
+            color: #fff;
+            /* Default white on home due to transparent header */
+        }
+
+        header.scrolled .mobile-toggle {
+            color: #000;
+        }
+
+        @media (max-width: 1024px) {
+
+            /* Mobile Header & Nav Adjustments */
+            header {
+                justify-content: center;
+                /* Center the logo */
+            }
+
+            .logo {
+                margin: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #fff;
+                /* Default white on home */
+                z-index: 1002;
+            }
+
+            header.scrolled .mobile-toggle {
+                color: #000;
+            }
+
+            /* Ensure toggle is black when menu is open */
+            nav.active~.mobile-toggle {
+                color: #000 !important;
+                position: fixed;
+                right: 25px;
+            }
+
+            /* Mobile Menu Container - Side Drawer */
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -320px;
+                /* Hidden to the right */
+                left: auto;
+                width: 300px;
+                height: 100vh;
+                background: #ffffff;
+                padding: 80px 25px 30px;
+                display: flex;
+                /* Always flex, just hidden by position */
+                flex-direction: column;
+                gap: 0;
+                transition: right 0.3s ease;
+                z-index: 1001;
+                overflow-y: auto;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            /* Slide in when NAV has active class */
+            nav.active ul {
+                right: 0;
+            }
+
+            nav ul li {
+                width: 100%;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+
+            nav a {
+                color: #222 !important;
+                display: block;
+                width: 100%;
+                font-weight: 500;
+                padding: 18px 0;
+                margin-bottom: 0;
+                font-size: 16px;
+            }
+
+            nav a:hover {
+                color: var(--color-active-link) !important;
+                padding-left: 5px;
+            }
+
+            .mobile-overlay {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+
+            .mobile-overlay.active {
+                opacity: 1;
+                pointer-events: all;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="logo">
+            <a href="index.html"><img src="logo.png" alt="Milapam"></a>
+        </div>
+        <div class="mobile-toggle" onclick="toggleMenu()">&#9776;</div>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="farm-stay.html">Farm Stay</a></li>
+                <li><a href="genetics.html">Gir Genetics</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-overlay" id="mobile-overlay" onclick="toggleMenu()"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+
+        <!-- Floating Elements -->
+        <img src="floating_leaf.png" alt="" class="floating-leaf" style="top: 20%; left: 10%; animation-delay: 0s;">
+        <img src="floating_leaf.png" alt="" class="floating-leaf"
+            style="top: 50%; right: 15%; animation-delay: 2s; width: 30px;">
+        <img src="floating_leaf.png" alt="" class="floating-leaf"
+            style="bottom: 20%; left: 30%; animation-delay: 4s; width: 25px;">
+
+        <div class="hero-content">
+            <h1>Where Tradition<br>Meets Purity</h1>
+            <p>Nine generations of cow-based wisdom, dedicated to preserving nature's rhythm and your health.</p>
+            <a href="products.html" class="cta-button">
+                <span class="cta-text">Explore Milapam</span>
+                <span class="cta-arrow">&rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Welcome / Broken Grid Section -->
+    <section class="welcome-section reveal-on-scroll">
+        <div class="welcome-img-wrapper">
+            <img src="soil_hands.png" alt="Hands in soil" class="welcome-img"> <!-- Reusing existing asset -->
+        </div>
+        <div class="welcome-content">
+            <span class="section-tag">Pure Living</span>
+            <h2 class="section-title">Rooted in Ancient Wisdom</h2>
+            <p class="section-desc">At Milapam, we don't just farm; we coexist. Every seed connected to the soil, every
+                cow treated as family. We bring you products that are alive with nutrients and love.</p>
+
+            <div class="feature-list">
+                <div class="f-item">
+                    <div class="f-icon">&#10003;</div>
+                    <span>9 Generations</span>
+                </div>
+                <div class="f-item">
+                    <div class="f-icon">&#10003;</div>
+                    <span>100% Organic</span>
+                </div>
+                <div class="f-item">
+                    <div class="f-icon">&#10003;</div>
+                    <span>Vedic Methods</span>
+                </div>
+                <div class="f-item">
+                    <div class="f-icon">&#10003;</div>
+                    <span>Ethical Care</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <a href="about.html"
+                    style="color: var(--color-green); font-weight: 600; border-bottom: 2px solid; padding-bottom: 5px;">Read
+                    Our Story &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy / Cycle Section -->
+    <section class="philosophy-section">
+        <span class="section-tag" style="color: rgba(255,255,255,0.7);">Our Philosophy</span>
+        <h2 class="section-title" style="color: white;">The Eternal Cycle</h2>
+        <p style="max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.8);">We believe farming is a circle of
+            life where soil, cow, and human are interconnected.</p>
+
+        <div class="philosophy-grid reveal-on-scroll">
+            <!-- Card 1 -->
+            <div class="phi-card">
+                <div class="phi-icon"><img src="soil.png" alt="Living Soil"></div>
+                <h3 class="phi-title">Living Soil</h3>
+                <p class="phi-desc">We feed the soil, not the plants. Rich, living soil creates nutrient-dense food.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="phi-card">
+                <div class="phi-icon"><img src="cow.png" alt="Happy Cows"></div>
+                <h3 class="phi-title">Happy Cows</h3>
+                <p class="phi-desc">Our Gir cows are the heart of the farm, providing the energy that sustains us.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="phi-card">
+                <div class="phi-icon"><img src="plant.png" alt="Mindful Farming"></div>
+                <h3 class="phi-title">Mindful Farming</h3>
+                <p class="phi-desc">Harvested by hand, processed with patience, delivered with love.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase -->
+    <section class="products-section reveal-on-scroll">
+        <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 50px;">
+            <div>
+                <span class="section-tag">Farm Fresh</span>
+                <h2 class="section-title">Grown with Care</h2>
+            </div>
+            <a href="products.html" class="cta-button"
+                style="background: var(--color-green); color: white; border: none; white-space: nowrap;">View All
+                &rarr;</a>
+        </div>
+
+        <div class="products-wrapper">
+            <!-- reusing existing images (ghee_jar.png, oil_bottle.png, etc) -->
+            <a href="products.html?product=ghee" style="text-decoration: none; color: inherit;">
+                <div class="prod-card">
+                    <span class="product-tag">Bestseller</span>
+                    <img src="ghee_jar.png" alt="Ghee" class="prod-img">
+                    <div class="prod-info">
+                        <h3 class="prod-title">A2 Gir Cow Ghee</h3>
+                        <p class="prod-desc">Golden nectar, hand-churned via Bilona method.</p>
+                    </div>
+                </div>
+            </a>
+            <a href="products.html?product=oil" style="text-decoration: none; color: inherit;">
+                <div class="prod-card">
+                    <span class="product-tag">Pantry</span>
+                    <img src="oil_bottle.png" alt="Oil" class="prod-img">
+                    <div class="prod-info">
+                        <h3 class="prod-title">Cold-Pressed Oil</h3>
+                        <p class="prod-desc">Wood-pressed (Ghani) groundnut oil.</p>
+                    </div>
+                </div>
+            </a>
+            <a href="products.html?product=wheat" style="text-decoration: none; color: inherit;">
+                <div class="prod-card">
+                    <span class="product-tag">Grains</span>
+                    <img src="wheat_sack.png" alt="Wheat" class="prod-img">
+                    <div class="prod-info">
+                        <h3 class="prod-title">Emmer Wheat</h3>
+                        <p class="prod-desc">Ancient gluten-low wheat variety.</p>
+                    </div>
+                </div>
+            </a>
+            <a href="products.html?product=jeera" style="text-decoration: none; color: inherit;">
+                <div class="prod-card">
+                    <span class="product-tag">Raw</span>
+                    <img src="jeera_bowl.png" alt="Jeera" class="prod-img">
+                    <div class="prod-info">
+                        <h3 class="prod-title">Organic Cumin</h3>
+                        <p class="prod-desc">Intense aroma and medicinal value.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Genetics Parallax Banner -->
+    <section class="genetics-section reveal-on-scroll">
+        <div class="genetics-content">
+            <h2 class="section-title" style="color: #fff; font-size: 4rem;">Preserving Legacies</h2>
+            <p class="section-desc" style="color: rgba(255,255,255,0.9); margin-bottom: 40px;">Our Gaushala is a
+                sanctuary for pure breed Gir Cows. We don't exploit; we serve.</p>
+            <a href="genetics.html" class="cta-button" style="background: #fff; color: #000;">
+                Learn More &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Farm Stay Section -->
+    <section class="farm-stay-section reveal-on-scroll">
+        <div class="postcard-wrapper">
+            <div class="postcard-image-container">
+                <img src="farm_hero.png" alt="Farm Stay" class="postcard-img">
+            </div>
+            <div class="postcard-content">
+                <span class="section-tag" style="color: var(--color-green);">The Rural Escape</span>
+                <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 20px;">Wake Up to Birdsong</h2>
+                <p class="section-desc" style="font-size: 1.1rem;">Experience the slow life. Mud houses, organic food,
+                    and cow cuddles. Disconnect to reconnect.</p>
+                <div
+                    style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--color-green); margin-bottom: 30px; font-style: italic;">
+                    "Come home to yourself."
+                </div>
+                <a href="farm-stay.html" class="cta-button" style="background: var(--color-dark-green); color: #fff;">
+                    Book Your Stay &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="home-contact-section reveal-on-scroll">
+        <div class="contact-form-bg"></div>
+        <div class="contact-form-container">
+            <!-- Two Column Layout -->
+            <div class="contact-two-column-layout" id="contactFormLayout">
+                <!-- Left Column: Text Content -->
+                <div class="contact-left-content">
+                    <span class="section-tag" style="color: var(--color-gold);">Get In Touch</span>
+                    <h2 class="section-title">Let's Start a Conversation</h2>
+                    <p class="section-desc">Have questions about our products or want to plan a visit? We'd love to hear
+                        from you. Fill out the form below and we'll get back to you shortly.</p>
+                </div>
+
+                <!-- Right Column: Contact Form -->
+                <div class="premium-form-wrapper">
+                    <form id="homeContactForm" class="premium-contact-form">
+                        <div class="form-row-dual">
+                            <div class="form-field">
+                                <label for="homeFirstName">First Name<span class="required-star">*</span></label>
+                                <input type="text" id="homeFirstName" name="firstName" required placeholder="John">
+                            </div>
+                            <div class="form-field">
+                                <label for="homeLastName">Last Name<span class="required-star">*</span></label>
+                                <input type="text" id="homeLastName" name="lastName" required placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <div class="form-row-dual">
+                            <div class="form-field">
+                                <label for="homeEmail">Email Address<span class="required-star">*</span></label>
+                                <input type="email" id="homeEmail" name="email" required
+                                    placeholder="john.doe@example.com">
+                            </div>
+                            <div class="form-field">
+                                <label for="homePhone">Phone Number<span class="required-star">*</span></label>
+                                <input type="tel" id="homePhone" name="phone" required placeholder="+91 00000 00000">
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="homeSubject">Subject<span class="required-star">*</span></label>
+                            <select id="homeSubject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="Product Inquiry">Product Inquiry</option>
+                                <option value="Farm Stay Booking">Farm Stay Booking</option>
+                                <option value="Gir Genetics Information">Gir Genetics Information</option>
+                                <option value="General Question">General Question</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="homeMessage">Message<span class="required-star">*</span></label>
+                            <textarea id="homeMessage" name="message" required
+                                placeholder="Tell us more about your inquiry..." rows="5"></textarea>
+                        </div>
+
+                        <button type="submit" class="premium-submit-btn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Thank You Message (Hidden by default) -->
+            <div class="thank-you-message" id="thankYouMessage">
+                <div class="thank-you-icon">✓</div>
+                <h2 class="thank-you-title">Thank You!</h2>
+                <p class="thank-you-text">Your message has been successfully sent. We appreciate you reaching out to us
+                    and will get back to you as soon as possible.</p>
+                <button onclick="resetContactForm()" class="premium-submit-btn" style="margin: 0 auto;">
+                    <span class="btn-text">Send Another Message</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-content-wrapper">
+            <div class="map-text-content">
+                <span class="section-tag" style="color: var(--color-gold);">Visit Us</span>
+                <h2 class="section-title" style="color: var(--color-dark-green); margin-bottom: 20px;">Find Our Farm
+                </h2>
+                <p class="section-desc" style="margin-bottom: 40px;">Located in the heart of Gujarat, our organic farm
+                    welcomes visitors. Get directions and plan your visit.</p>
+
+                <a href="https://maps.app.goo.gl/sktY6Me8qynNUuYT7" target="_blank" class="map-directions-btn">
+                    <span class="map-btn-text">Get Directions</span>
+                    <span class="map-btn-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="map-frame">
+                <iframe
+                    src="https://maps.google.com/maps?q=Milapam+Organic+Farm,+Porbandar,+Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-logo-col">
+                <div class="footer-logo"><img src="logo.png" alt="Milapam Logo" style="height: 60px;"></div>
+                <p style="margin-top: 20px; color: rgba(255,255,255,0.7); line-height: 1.6;">
+                    "Slow Down. Stay Close to Nature."
+                </p>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Contact</h4>
+                <div class="contact-item">
+                    <img src="call.png" alt="Phone" class="contact-icon">
+                    <a href="tel:+919537223311">+91 95372 23311</a>
+                </div>
+                <div class="contact-item">
+                    <img src="mail.png" alt="Email" class="contact-icon">
+                    <a href="mailto:abc@gmail.com">abc@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="footer-col connect-col">
+                <h4>Connect Us On</h4>
+                <div class="social-icons-row">
+                    <a href="https://www.instagram.com/milapam_organic_farm?igsh=dWZ0aTYxNTZ0aWh3&utm_source=qr"
+                        target="_blank">
+                        <img src="instagram.png" alt="Instagram" class="social-icon-img">
+                    </a>
+                    <a href="https://www.facebook.com/people/Milapam-Organic-Farm/100067718599657/" target="_blank">
+                        <img src="facebook.png" alt="Facebook" class="social-icon-img">
+                    </a>
+                    <a href="https://wa.link/hrsio1" target="_blank">
+                        <img src="whatsapp.png" alt="WhatsApp" class="social-icon-img">
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="farm-stay.html">Farm Stay</a></li>
+                    <li><a href="genetics.html">Gir Genetics</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-row">
+            <div class="address-box">
+                <h4>Address</h4>
+                <p>Milapam Organic Farm, Daiyar,Ranavav, Porbandar, Gujarat-360570</p>
+            </div>
+        </div>
+        <p class="copyright-text">&copy; 2026 Milapam Organic Farm. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.getElementById('hero-bg');
+            // Slow down the bg scroll
+            heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Mobile Menu
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            const overlay = document.getElementById('mobile-overlay');
+            const toggle = document.querySelector('.mobile-toggle');
+
+            // Toggle active class on the NAV element (container), not the UL
+            if (nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                overlay.classList.remove('active');
+                toggle.innerHTML = '&#9776;';
+                toggle.style.color = ''; // Reset color
+                toggle.style.position = '';
+            } else {
+                nav.classList.add('active');
+                overlay.classList.add('active');
+                toggle.innerHTML = '&times;';
+                toggle.style.color = '#000'; // Force black on white menu
+                toggle.style.position = 'fixed'; // Keep it visible
+            }
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Home Contact Form Submission
+        const homeContactForm = document.getElementById('homeContactForm');
+        if (homeContactForm) {
+            homeContactForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const submitBtn = this.querySelector('.premium-submit-btn');
+                const btnText = submitBtn.querySelector('.btn-text');
+                const originalText = btnText.textContent;
+
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                btnText.textContent = 'Sending...';
+                submitBtn.style.opacity = '0.7';
+
+                // Collect form data
+                const formData = {
+                    firstName: document.getElementById('homeFirstName').value,
+                    lastName: document.getElementById('homeLastName').value,
+                    email: document.getElementById('homeEmail').value,
+                    phone: document.getElementById('homePhone').value,
+                    subject: document.getElementById('homeSubject').value,
+                    message: document.getElementById('homeMessage').value,
+                    source: 'Home Page'
+                };
+
+                try {
+                    // Google Apps Script Web App URL
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbxijogcHH0C_qWQp3rBfFPBXhGRRkEimbkQaI4xE5n7Tu1ldUFi3YJTJOejRWbRMOBlUg/exec', {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    // Hide the form layout and show thank you message
+                    document.getElementById('contactFormLayout').style.display = 'none';
+                    document.getElementById('thankYouMessage').classList.add('show');
+
+                    // Reset form
+                    homeContactForm.reset();
+
+                    // Reset button state
+                    btnText.textContent = originalText;
+                    submitBtn.style.opacity = '';
+                    submitBtn.disabled = false;
+
+                } catch (error) {
+                    console.error('Error:', error);
+
+                    // Show error message
+                    btnText.textContent = '✗ Error. Try again';
+                    submitBtn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        btnText.textContent = originalText;
+                        submitBtn.style.background = '';
+                        submitBtn.style.opacity = '';
+                        submitBtn.disabled = false;
+                    }, 3000);
+                }
+            });
+        }
+
+        // Reset contact form function
+        function resetContactForm() {
+            document.getElementById('contactFormLayout').style.display = 'grid';
+            document.getElementById('thankYouMessage').classList.remove('show');
+        }
+    </script>
+</body>
+
+</html>

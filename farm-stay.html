@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Stay - Milapam</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-green: #155F3F;
+            --color-dark-blue: #0A2F44;
+            --color-header-bg: #E4F5EF;
+            --color-active-link: #8B5A1E;
+            --color-footer-bg: #D9A233;
+            --color-footer-text: #0F5B3C;
+            --color-hero-text: #EEE5D7;
+            --color-black: #000000;
+            --color-cream: #F9F5EC;
+            --color-earth: #8D6E63;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .hero-title,
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            background-color: var(--color-header-bg);
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 5%;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        nav {
+            margin-left: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-black);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--color-active-link);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--color-active-link);
+        }
+
+        nav a.active {
+            color: var(--color-active-link) !important;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: inherit;
+            z-index: 1002;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-toggle {
+                display: block;
+                font-size: 28px;
+                cursor: pointer;
+                z-index: 1002;
+                color: #000;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            nav ul {
+                display: none;
+                /* Hide default nav on mobile initially */
+            }
+
+            nav.active ul {
+                display: flex;
+                /* Or logic to show it, matching index.html if needed, but for now just fixing the icon visibility */
+            }
+        }
+
+        /* Hero Section */
+        .stay-hero {
+            height: 100vh;
+            background-image: url('farm_hero.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 5%;
+        }
+
+        .stay-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            /* Dark overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            font-weight: 300;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .book-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--color-footer-bg);
+            color: var(--color-footer-text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background-color: #e5b34a;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            padding: 100px 5%;
+            text-align: center;
+            background-color: var(--color-cream);
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            color: var(--color-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            color: var(--color-dark-blue);
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 80px 5%;
+            background-color: #fff;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+
+        .package-card {
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--color-green);
+        }
+
+        .package-duration {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-green);
+            margin-bottom: 10px;
+        }
+
+        .package-nights {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .package-note {
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Inclusions Section */
+        .inclusions-section {
+            padding: 100px 5%;
+            background-color: #f8f9fa;
+        }
+
+        .inclusions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+        }
+
+        .inclusion-card {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .inclusion-img {
+            width: 40%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .inclusion-content {
+            padding: 30px;
+            width: 60%;
+        }
+
+        .inclusion-title {
+            font-size: 1.5rem;
+            color: var(--color-dark-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .inclusion-list {
+            list-style: none;
+        }
+
+        .inclusion-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .inclusion-list li::before {
+            content: '•';
+            color: var(--color-green);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+
+        /* Flow Section */
+        .flow-section {
+            padding: 100px 5%;
+            background-color: #fff;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #eee;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+            padding-right: 40px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 50%;
+            padding-right: 0;
+            padding-left: 40px;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--color-green);
+            border-radius: 50%;
+            top: 0;
+            right: -10px;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 2px var(--color-green);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+            right: auto;
+        }
+
+        .time-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-active-link);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .activity-title {
+            font-size: 1.3rem;
+            color: var(--color-dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .activity-desc {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        /* Philosophy & Note Section */
+        .philosophy-section {
+            padding: 100px 5%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('farm_soil.png');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            text-align: center;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+            text-align: left;
+        }
+
+        .philosophy-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .check-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .check-list.positive li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .check-list.negative li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: #FF5252;
+            font-weight: bold;
+        }
+
+        .important-note {
+            background: #fff;
+            color: #333;
+            max-width: 800px;
+            margin: 80px auto 0;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .important-note::before {
+            content: '!';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--color-footer-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 100px 5%;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            flex: 1 1 300px;
+            max-width: 400px;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Booking Section */
+        .booking-section {
+            padding: 100px 5%;
+            background-color: var(--color-cream);
+            text-align: center;
+        }
+
+        .booking-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #25D366;
+            /* WhatsApp Green */
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .closing-line {
+            margin-top: 60px;
+            font-size: 2rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--color-green);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #d69a2e;
+            color: #09253e;
+            padding: 60px 10% 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: start;
+        }
+
+        .footer-logo img {
+            width: 180px;
+            height: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #09253e;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            text-align: left;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #09253e;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #09253e;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .contact-item a {
+            color: #09253e;
+            text-decoration: none;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .footer-col.contact-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .footer-col.contact-col h4 {
+            width: 100%;
+            text-align: left;
+            margin-left: 0px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col.contact-col .contact-item {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .footer-col.connect-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-col.connect-col h4 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .social-icons-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-icon-img {
+            width: 48px;
+            height: 48px;
+            transition: transform 0.3s;
+        }
+
+        .social-icon-img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background-color: #09253e;
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .footer-bottom-row {
+            display: flex;
+            justify-content: flex-start;
+            padding-bottom: 20px;
+        }
+
+        .address-box {
+            text-align: left;
+        }
+
+        .address-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #09253e;
+            font-weight: 800;
+        }
+
+        .address-box p {
+            color: #09253e;
+            font-size: 0.9rem;
+            max-width: 600px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .copyright-text {
+            color: #09253e;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+            padding-top: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            header {
+                justify-content: center;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                left: 0;
+            }
+
+            .logo {
+                margin: 0;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -320px;
+                left: auto;
+                width: 300px;
+                height: 100vh;
+                background: #ffffff;
+                padding: 80px 25px 30px;
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                transition: right 0.3s ease;
+                z-index: 1001;
+                overflow-y: auto;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            nav.active ul {
+                right: 0;
+                left: auto;
+            }
+
+            nav ul li {
+                width: 100%;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+
+            nav a {
+                font-size: 16px;
+                color: #222 !important;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 18px 0;
+                width: 100%;
+                font-weight: 500;
+                text-align: left;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+                font-size: 28px;
+                cursor: pointer;
+                z-index: 1002;
+                color: #000;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            nav.active~.mobile-toggle {
+                position: fixed;
+                right: 25px;
+                top: 25px;
+                transform: none;
+            }
+
+            .mobile-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+
+            .mobile-overlay.active {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .inclusions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inclusion-img {
+                display: none;
+                /* Simplify for mobile */
+            }
+
+            .inclusion-content {
+                width: 100%;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left;
+                margin-left: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                margin-left: 0;
+            }
+
+            .timeline-dot {
+                left: 10px !important;
+                right: auto;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 20px 5% 60px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .page-header p {
+                font-size: 15px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .contact-item,
+            .social-icons-row {
+                justify-content: center;
+            }
+
+            .footer-col.contact-col {
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-col.contact-col h4 {
+                text-align: center;
+            }
+
+            .footer-col.contact-col .contact-item {
+                justify-content: center;
+            }
+
+            .footer-bottom-row {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .address-box {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="logo"><a href="index.html"><img src="logo.png" alt="Milapam Logo"></a></div>
+        <div class="mobile-toggle" onclick="toggleMenu()">&#9776;</div>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="farm-stay.html" class="active">Farm Stay</a></li>
+                <li><a href="genetics.html">Gir Genetics</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-overlay" onclick="toggleMenu()"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="stay-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Farm Life Living Stay</h1>
+            <h3 class="hero-subtitle">At Milapam Organic Farm</h3>
+            <p class="hero-quote">"Slow Down. Stay Close to Nature. Return to Yourself."</p>
+            <a href="#booking" class="book-btn">Book Your Stay Now</a>
+        </div>
+        <div class="scroll-indicator">
+            <span style="font-size: 2rem; display: block; animation: bounce 2s infinite;">↓</span>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <div class="intro-content">
+            <span class="section-tag">An Experience, Not Just A Stay</span>
+            <h2 class="intro-title">What Is Farm Life Living Stay?</h2>
+            <p class="intro-text">
+                At Milapam, farm stay is not a service we sell. It is an experience we share.
+            </p>
+            <p class="intro-text">
+                Farm Life Living Stay at Milapam Organic Farm is not a hotel experience.
+                It is a mindful home-stay rooted in simplicity, silence, and deep connection with Kudrat (Nature).
+            </p>
+            <p class="intro-text">
+                Designed for people seeking slow living, inner silence, and meaningful time with nature,
+                this stay invites you to step away from city noise, screens, and artificial comfort —
+                and gently return to a simpler rhythm of life.
+            </p>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section">
+        <div style="text-align: center;">
+            <span class="section-tag">Stay Options</span>
+            <h2 class="section-title" style="color: var(--color-green); font-size: 2.5rem;">Available Packages</h2>
+            <p style="color: #666; margin-top: 10px;">Limited guests only. Prior booking required.</p>
+        </div>
+
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-duration">3 Days</div>
+                <div class="package-nights">2 Nights</div>
+                <p class="package-note">Perfect for a quick weekend reset and digital detox.</p>
+            </div>
+            <div class="package-card">
+                <div class="package-duration">4 Days</div>
+                <div class="package-nights">3 Nights</div>
+                <p class="package-note">Ideal for deeper immersion into farm life rhythm.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inclusions Section -->
+    <section class="inclusions-section">
+        <div style="text-align: center;">
+            <span class="section-tag">Curated For You</span>
+            <h2 class="section-title" style="color: var(--color-green); font-size: 2.5rem;">What’s Included</h2>
+        </div>
+
+        <div class="inclusions-grid">
+            <!-- Stay & Food -->
+            <div class="inclusion-card">
+                <img src="farm_food.png" alt="Farm Food" class="inclusion-img">
+                <div class="inclusion-content">
+                    <h3 class="inclusion-title">🌿 Stay & Food</h3>
+                    <ul class="inclusion-list">
+                        <li>Home-stay accommodation within the farm</li>
+                        <li>Fresh, in-house, farm-based vegetarian food</li>
+                        <li>Simple meals prepared with seasonal ingredients</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Farm & Cow -->
+            <div class="inclusion-card">
+                <img src="farm_cow.png" alt="Cow Experience" class="inclusion-img">
+                <div class="inclusion-content">
+                    <h3 class="inclusion-title">🐄 Farm & Cow Experience</h3>
+                    <ul class="inclusion-list">
+                        <li>Time spent with desi Gir cows (Gau-Sannidhya)</li>
+                        <li>Understanding the energy of cow-based living</li>
+                        <li>Organic farming sessions – observe & participate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mind & Nature -->
+            <div class="inclusion-card">
+                <img src="farm_moon.png" alt="Moon Meditation" class="inclusion-img">
+                <div class="inclusion-content">
+                    <h3 class="inclusion-title">🌙 Mind & Nature</h3>
+                    <ul class="inclusion-list">
+                        <li>Moon Meditation under the open sky</li>
+                        <li>Silent, peaceful farm environment for reflection</li>
+                        <li>Digital detox & uncluttered living</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Local Visits -->
+            <div class="inclusion-card">
+                <img src="farm_soil.png" alt="Farm Life" class="inclusion-img">
+                <div class="inclusion-content">
+                    <h3 class="inclusion-title">🚗 Guided Local Visits</h3>
+                    <ul class="inclusion-list">
+                        <li>Dwarka</li>
+                        <li>Porbandar</li>
+                        <li>Madhavpur Beach</li>
+                        <li>Barda Lion Safari</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Flow Section -->
+    <section class="flow-section">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <span class="section-tag">Rythm of Life</span>
+            <h2 class="section-title" style="color: var(--color-dark-blue); font-size: 2.5rem;">A Day at Milapam</h2>
+        </div>
+
+        <div class="timeline-container">
+            <!-- Morning -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="time-label">Morning</span>
+                <h4 class="activity-title">Calm Awakening</h4>
+                <p class="activity-desc">Wake up to silence and bird songs.</p>
+                <p class="activity-desc">Gau-seva & cow interaction.</p>
+                <p class="activity-desc">Fresh, wholesome farm breakfast.</p>
+            </div>
+
+            <!-- Day -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="time-label">Day</span>
+                <h4 class="activity-title">Connection to Soil</h4>
+                <p class="activity-desc">Observe and participate in organic farming tasks.</p>
+                <p class="activity-desc">Learning through observation.</p>
+                <p class="activity-desc">Quiet walks through green fields.</p>
+            </div>
+
+            <!-- Evening -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="time-label">Evening</span>
+                <h4 class="activity-title">Sunset & Silence</h4>
+                <p class="activity-desc">Witness the sunset over the fields.</p>
+                <p class="activity-desc">Moon meditation under the stars.</p>
+                <p class="activity-desc">Simple desi dinner under the open sky.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy & Note Section -->
+    <section class="philosophy-section">
+        <span class="section-tag" style="color: #fff; opacity: 0.8;">Our Philosophy</span>
+        <h2 class="section-title" style="font-size: 2.5rem;">Who This Stay Is For</h2>
+
+        <div class="philosophy-grid">
+            <div class="philosophy-card">
+                <h3 style="margin-bottom: 20px;">You Are Welcome If...</h3>
+                <ul class="check-list positive">
+                    <li>You are a nature lover</li>
+                    <li>You seek digital detox and silence</li>
+                    <li>You are curious about cow-based & organic living</li>
+                    <li>You are ready to slow down and disconnect</li>
+                    <li>You want to reconnect with inner calm</li>
+                </ul>
+            </div>
+
+            <div class="philosophy-card">
+                <h3 style="margin-bottom: 20px;">This Might Not Be For You If...</h3>
+                <ul class="check-list negative">
+                    <li>You are looking for party tourism</li>
+                    <li>You expect luxury resort facilities</li>
+                    <li>You need room service or artificial entertainment</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="important-note">
+            <h3 style="color: var(--color-green); margin-bottom: 15px;">Important Note</h3>
+            <p style="font-size: 1.1rem; line-height: 1.6;">
+                This is not a service-based stay. It is a slow life experience.
+                There are no hotel-style services, no luxury facilities, and no artificial entertainment.
+                Guests are encouraged to practice self-work, mindfulness, and conscious participation.
+                Silence, simplicity, soil, cows, and sky naturally take over.
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 class="section-title" style="color: var(--color-green); font-size: 2.5rem;">Life at Milapam</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="farm_cow.png" alt="Cow"></div>
+            <div class="gallery-item"><img src="farm_food.png" alt="Food"></div>
+            <div class="gallery-item"><img src="farm_moon.png" alt="Meditation"></div>
+            <div class="gallery-item"><img src="farm_soil.png" alt="Soil"></div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="booking-card">
+            <h2 class="section-title" style="color: var(--color-dark-blue); margin-bottom: 20px;">Booking & Enquiry</h2>
+            <p style="font-size: 1.2rem; color: #555; margin-bottom: 30px;">
+                Farm Life Living Stay is available by prior booking only.<br>
+                <strong>Location:</strong> Near Porbandar, Gujarat
+            </p>
+
+            <a href="https://wa.me/919537223311" target="_blank" class="contact-btn">
+                <img src="whatsapp.png" alt="WhatsApp" style="width: 24px;"> Book via WhatsApp
+            </a>
+        </div>
+
+        <p class="closing-line">
+            "Milapam Farm Stay is not about escaping life.<br>
+            It is about remembering how life is meant to be lived."
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-logo-col">
+                <div class="footer-logo"><img src="logo.png" alt="Milapam Logo"></div>
+            </div>
+            <div class="footer-col contact-col">
+                <h4>Contact</h4>
+                <div class="contact-item"><img src="call.png" alt="Phone" class="contact-icon"><a
+                        href="tel:+919537223311">+91 95372 23311</a></div>
+                <div class="contact-item"><img src="mail.png" alt="Email" class="contact-icon"><a
+                        href="mailto:abc@gmail.com">abc@gmail.com</a></div>
+            </div>
+            <div class="footer-col connect-col">
+                <h4>Connect Us On</h4>
+                <div class="social-icons-row">
+                    <a href="https://www.instagram.com/milapam_organic_farm?igsh=dWZ0aTYxNTZ0aWh3&utm_source=qr"
+                        target="_blank"><img src="instagram.png" alt="Instagram" class="social-icon-img"></a>
+                    <a href="https://www.facebook.com/people/Milapam-Organic-Farm/100067718599657/" target="_blank"><img
+                            src="facebook.png" alt="Facebook" class="social-icon-img"></a>
+                    <a href="https://wa.link/hrsio1" target="_blank"><img src="whatsapp.png" alt="WhatsApp"
+                            class="social-icon-img"></a>
+                </div>
+            </div>
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="farm-stay.html">Farm Stay</a></li>
+                    <li><a href="genetics.html">Gir Genetics</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-row">
+            <div class="address-box">
+                <h4>Address</h4>
+                <p>Milapam Organic Farm, Daiyar,Ranavav, Porbandar, Gujarat-360570</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="copyright-text">© 2025 Milapam. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('main-nav');
+            const overlay = document.querySelector('.mobile-overlay');
+            nav.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
